@@ -336,7 +336,7 @@ function ScannerStep({
   return (
     <div className="space-y-5">
       <Card className="overflow-hidden rounded-3xl border border-slate-200 p-0 shadow-sm">
-        <div className="relative aspect-square w-full bg-slate-900">
+        <div className="relative aspect-square w-full bg-slate-900 overflow-hidden">
           <div id={containerId} className="absolute inset-0 h-full [&_video]:h-full [&_video]:w-full [&_video]:object-cover" />
 
           {state === "permission" && (
