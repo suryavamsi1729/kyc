@@ -339,6 +339,7 @@ function ScannerStep({
         <div className="relative aspect-square w-full bg-slate-900 overflow-hidden">
           <div id={containerId} className="absolute inset-0 h-full [&_video]:h-full [&_video]:w-full [&_video]:object-cover" />
 
+
           {state === "permission" && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center text-white">
               <div className="grid h-16 w-16 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20">
