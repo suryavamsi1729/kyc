@@ -146,15 +146,15 @@ function Header({ step }: { step: Step }) {
 function ProgressBar({ step }: { step: Step }) {
   const steps = ["Information", "Scan QR", "Review"];
   return (
-    <div className="mt-5">
+    <div className="mt-6">
       <div className="flex items-center gap-2">
         {steps.map((label, i) => {
           const n = (i + 1) as Step;
           const done = step > n;
           const active = step === n;
           return (
-            <div key={label} className="flex flex-1 items-center gap-2">
-              <div className="flex flex-1 items-center gap-2">
+            <div key={label} className={`flex  ${i < steps.length - 1 ? "flex-1" : ""} items-center gap-2`}>
+              <div className={`flex flex-1 items-center gap-2`}>
                 <div
                   className={cn(
                     "grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-bold transition-colors",
@@ -560,7 +560,7 @@ function DetailsStep({
               >
                 <div className="space-y-3 bg-slate-50/60 p-4">
                   <Row label="Street" value={data.address} />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3">
                     <Row label="District" value={data.district} />
                     <Row label="State" value={data.state} />
                   </div>
@@ -600,9 +600,9 @@ function DetailsStep({
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-3">
-      <span className="text-xs font-medium text-slate-500">{label}</span>
-      <span className="text-right text-sm font-medium text-slate-900">{value}</span>
+    <div className="flex items-start justify-start gap-3">
+      <span className="min-w-12 text-xs font-medium text-slate-500">{label}</span>
+      <span className="text-left text-sm font-medium text-slate-900">{value}</span>
     </div>
   );
 }
