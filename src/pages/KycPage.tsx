@@ -146,7 +146,7 @@ function Header({ step }: { step: Step }) {
 function ProgressBar({ step }: { step: Step }) {
   const steps = ["Information", "Scan QR", "Review"];
   return (
-    <div className="mt-6">
+    <div className="mt-8 mb-2 ">
       <div className="flex items-center gap-2">
         {steps.map((label, i) => {
           const n = (i + 1) as Step;
