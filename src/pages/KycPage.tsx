@@ -52,12 +52,14 @@ export default function KycPage() {
   const [data, setData] = useState<KycData | null>(null);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
-      <div className="mx-auto flex min-h-screen max-w-md flex-col px-4 pb-10 pt-6 sm:max-w-lg">
-        <Header step={step} />
-        <ProgressBar step={step} />
+    <div className="min-h-screen bg-slate-100">
+      <div className="mx-auto flex min-h-screen max-w-md flex-col  pb-10 sm:max-w-lg">
+        <div className="sticky px-4 pt-4 top-0 z-10 bg-slate-100 py-2">
+          <Header step={step} />
+          <ProgressBar step={step} />
+        </div>
 
-        <div className="relative mt-6 flex-1">
+        <div className="relative mt-6 flex-1 px-4">
           <AnimatePresence mode="wait">
             {step === 1 && (
               <Motion key="step1">
@@ -196,7 +198,7 @@ function IntroStep({ onStart }: { onStart: () => void }) {
 
   return (
     <div className="space-y-5">
-      <Card className="overflow-hidden border-0 bg-gradient-to-br from-primary to-slate-800 p-6 text-primary-foreground shadow-xl">
+      <Card className="overflow-hidden border-0 bg-linear-to-br from-primary to-slate-800 p-6 text-primary-foreground shadow-xl">
         <div className="mx-auto mb-4 grid h-20 w-20 place-items-center rounded-3xl bg-white/10 ring-1 ring-white/20 backdrop-blur">
           <ShieldCheck className="h-10 w-10 text-emerald-300" />
         </div>
@@ -229,11 +231,11 @@ function IntroStep({ onStart }: { onStart: () => void }) {
           </Card>
         ))}
       </div>
-
+      
       <Button
         size="lg"
         onClick={onStart}
-        className="h-14 w-full rounded-2xl text-base font-semibold shadow-lg shadow-primary/20"
+        className="sticky bottom-4 h-14 w-full rounded-2xl text-base font-semibold  shadow-[0_0_0_10px_#f1f5f9]"
       >
         Start Verification
         <ArrowRight className="h-5 w-5" />
